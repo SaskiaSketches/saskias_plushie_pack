@@ -338,6 +338,16 @@
             margin: -5px 0 15px 0;
         }
 
+        .new-tag {
+            display: inline-block;
+            background: #f08bfd;
+            color: #9402a1;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
         .hardcore-tag {
             display: inline-block;
             background: #FD998B;
@@ -783,6 +793,12 @@
         <h2>My Plushie Wish List</h2>
 
         <div class="card-box">
+            <h3>2027 <span class="new-tag">NEW</span></h3>
+            <p>Open wish list slots for 2027.</p>
+            <div class="plush-grid" id="grid-grails-new" style="margin-top: 15px;"></div>
+        </div>
+
+        <div class="card-box">
             <h3>My Biggest Grails <span class="hardcore-tag">HARDCORE</span></h3>
             <p>Plushies that are extremely difficult to come by.</p>
             <div class="plush-grid" id="grid-grails-hardcore" style="margin-top: 15px;"></div>
@@ -826,6 +842,67 @@
 
         // Wishlist Grails Data
         const grailsData = [
+            // 2027 / New Year Grails
+            {
+                name: "???",
+                file: "question.jpeg",
+                future_name: "???",
+                brand: "???",
+                model_name: "???",
+                on_list_since: "2027",
+                status: "???",
+                history: "???",
+                category: "new",
+                isGrail: true
+            },
+            {
+                name: "???",
+                file: "question.jpeg",
+                future_name: "???",
+                brand: "???",
+                model_name: "???",
+                on_list_since: "2027",
+                status: "???",
+                history: "???",
+                category: "new",
+                isGrail: true
+            },
+            {
+                name: "???",
+                file: "question.jpeg",
+                future_name: "???",
+                brand: "???",
+                model_name: "???",
+                on_list_since: "2027",
+                status: "???",
+                history: "???",
+                category: "new",
+                isGrail: true
+            },
+            {
+                name: "???",
+                file: "question.jpeg",
+                future_name: "???",
+                brand: "???",
+                model_name: "???",
+                on_list_since: "2027",
+                status: "???",
+                history: "???",
+                category: "new",
+                isGrail: true
+            },
+            {
+                name: "???",
+                file: "question.jpeg",
+                future_name: "???",
+                brand: "???",
+                model_name: "???",
+                on_list_since: "2027",
+                status: "???",
+                history: "???",
+                category: "new",
+                isGrail: true
+            },
             // HARDCORE / My Biggest Grails
             {
                 name: "WWF Fennec Fox",
@@ -1380,6 +1457,9 @@
                     renderGrid(filteredArtistItems, `grid-${artist}`);
                 });
             } else if (pageId === 'grails') {
+                const newItems = grailsData.filter(item => item.category === 'new');
+                renderGrid(newItems, 'grid-grails-new');
+                
                 const hardcoreItems = grailsData.filter(item => item.category === 'hardcore');
                 renderGrid(hardcoreItems, 'grid-grails-hardcore');
 
